@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glass Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+  --bg: radial-gradient(circle at top, #2c5364, #0f2027);
+  --card: rgba(255,255,255,0.08);
+  --text: #ffffff;
+  --blur: blur(18px);
+  --border: rgba(255,255,255,0.25);
+}
+
+body.light{
+  --bg: Grey;
+  --card: whitesmoke;
+  --text:#111;
+  --border: rgba(0,0,0,0.15);
+}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition:.4s;
+}
+
+.container{
+  width:100%;
+  max-width:1200px;
+  display:grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap:20px;
+  animation:fade 1.2s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= CARD ================= */
+.card{
+  background:var(--card);
+  backdrop-filter:var(--blur);
+  border-radius:26px;
+  padding:22px;
+  border:1px solid var(--border);
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  transition:.4s;
+}
+
+.card:hover{transform:translateY(-4px);}
+
+/* ================= LEFT ================= */
+.profile{text-align:center;}
+.profile img{
+  width:130px;height:130px;border-radius:50%;
+  border:3px solid var(--border);
+  object-fit:cover;
+}
+
+.profile h1{font-size:34px;line-height:1.1;margin-top:10px;}
+.profile p{font-size:13px;opacity:.8;margin-top:6px;}
+
+.toggle{
+  margin-top:14px;
+  padding:8px 18px;
+  border-radius:30px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  background:transparent;
+  color:inherit;
+}
+
+/* ================= RIGHT ================= */
+.intro h3,.project h3,.contact h3{letter-spacing:3px;font-size:14px;}
+.intro p{font-size:13px;opacity:.85;margin-top:10px;line-height:1.6}
+
+/* ================= PROJECT ================= */
+.project{margin-top:20px;}
+
+.slider{position:relative;overflow:hidden;margin-top:14px;}
+.slides{display:flex;transition:.5s ease;}
+.slide{min-width:100%;display:flex;gap:16px;}
+
+.slide img{
+  width:220px;border-radius:20px;object-fit:cover;
+}
+
+.project-info h2{font-size:22px;}
+.project-info p{font-size:13px;margin:8px 0;opacity:.85}
+
+.tags span{
+  font-size:10px;
+  padding:5px 10px;
+  border-radius:20px;
+  background:rgba(255,255,255,.15);
+  margin:4px 4px 0 0;
+  display:inline-block;
+}
+
+.buttons a{
+  display:inline-block;margin-top:10px;text-decoration:none;color:inherit;
+  border:1px solid var(--border);padding:7px 16px;border-radius:30px;
+  font-size:11px;margin-right:8px;
+}
+
+.controls{text-align:right;margin-top:8px;}
+.controls button{
+  background:transparent;border:1px solid var(--border);
+  color:inherit;border-radius:50%;width:34px;height:34px;cursor:pointer;
+}
+
+/* ================= CONTACT ================= */
+.contact{margin-top:20px;}
+.contact input,.contact textarea{
+  width:100%;margin-top:10px;padding:10px;border-radius:14px;
+  border:1px solid var(--border);background:transparent;color:inherit;
+}
+
+.contact button{
+  margin-top:12px;padding:10px 22px;border-radius:30px;
+  border:1px solid var(--border);background:transparent;color:inherit;
+  cursor:pointer;
+}
+.cyber-contact {
+  text-align: center;
+  padding: 100px 20px 70px;
+  background: ;
+  border-top: 1px solid rgba(0,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-title {
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 3px;
+  color: #00f2ff;
+  text-shadow: 0 0 15px #00f2ff;
+  margin-bottom: 10px;
+}
+
+.cyber-sub {
+  color: #aaa;
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+.social-neon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* space between icons */
+  margin: 40px 0;
+}
+
+/* compact neon icon */
+.neon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  color: white;
+  text-decoration: none;
+  box-shadow:
+    0 0 8px currentColor,
+    0 0 15px currentColor,
+    0 0 25px currentColor;
+  transition: 0.3s ease;
+}
+
+/* hover effect */
+.neon:hover {
+  transform: scale(1.2);
+  box-shadow:
+    0 0 20px currentColor,
+    0 0 40px currentColor,
+    0 0 80px currentColor;
+}
+
+/* colors */
+.linkedin { color: #0066cc; }
+.github   { color: #33ccff; }
+.reddit   { color: #; }
+.telegram { color: #00f2ff; }
+  /* Gmail neon */
+.gmail {
+  color: #EA4335; /* Gmail red */
+}
+
+/* all other CSS from previous small neon icons remains the same */
+
+
+/* optional small rotating ring */
+.neon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  filter: blur(1px);
+  animation: spin 4s linear infinite;
+}
+
+/* animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .neon {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+}
+=============== FOOTER ================= */
+.footer{
+  grid-column:1/-1;
+  text-align:center;
+  font-size:12px;
+  opacity:.7;
+  letter-spacing:3px;
+  margin-top:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .container{grid-template-columns:1fr;}
+  .slide{flex-direction:column;}
+  .slide img{width:100%;}
+}
+  /* Container for cards */
+.portf-cards {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 card phone */
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+/* Card base */
+.card2 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #050510;
+  border: 3px solid;
+  border-image-slice: 1;
+  animation: rgbBorder 3s linear infinite;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Neon hover on card */
+.card2:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 25px #00f2ff, 0 0 50px #ff00ff, 0 0 80px #00ff00;
+}
+
+/* Card content (video or photo) */
+.card2-content video,
+.card2-content img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 12px 12px 0 0;
+}
+
+
+/* RGB LED border animation */
+@keyframes rgbBorder {
+  0%   { border-color: #3399ff; }
+  25%  { border-color: #00ffff; }
+  50%  { border-color: #3399ff; }
+  75%  { border-color: #3399ff; }
+  100% { border-color: #00ffff; }
+}
+
+/* Button glow animation */
+@keyframes btnGlow {
+  0%   { box-shadow: 0 0 10px #00f2ff, 0 0 20px #ff00ff; }
+  50%  { box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ff00; }
+  100% { box-shadow: 0 0 10px #00f2ff, 0 0 20px #ff00ff; }
+}
+
+/* Responsive grid */
+@media (min-width: 600px) {
+  .portfolio-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .portfolio-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="card profile">
+  <img src="28.jpg">
+  <h1>Lounici<br>Amine</h1>
+  <p>Designer<br>Web<br>Graphique</p>
+  <button class="toggle" onclick="toggleMode()">🌙 / ☀️ Mode</button>
+</div>
+
+<!-- RIGHT -->
+<div>
+
+  <div class="card intro">
+    <h3>INTRODUCE MY SELF</h3>
+    <p>
+  I am a passionate Web and Graphic Designer who loves turning ideas into creative and functional designs. I specialize in designing modern websites, visual identities, and digital graphics using tools like Adobe software, CorelDRAW, ArtCAM, and front-end technologies such as HTML, CSS, and JavaScript.
+I focus on creating clean, attractive, and user-friendly designs that help brands stand out and communicate clearly. I’m always learning new techniques and improving my skills to deliver high-quality and creative work
+    </p>
+  </div>
+  <div class="card intro">
+    <h2>INTRODUCE MY SELF</h2>
+    <br>
+    <h4>UI/UX web design </h4>
+    <h4>Logo & visual identity</h4>
+    <h4>Social media designs</h4>
+    <h4>Portfolio & business websites</h4>
+    <h4>CNC / ArtCAM designs</h4>
+    
+  </div>
+
+  <div class="card project">
+    <h3>PROJECTS</h3>
+
+    <div class="slider">
+      <div class="slides" id="slides">
+
+        <!-- PROJECT 1 -->
+        <div class="slide">
+          <img src="/storage/emulated/0/00.png">
+          <div class="project-info">
+            <h2>Design Ghraphic</h2>
+            <p>Creative writing platform with emotional design and glass UI.</p>
+            <div class="tags">
+              <span>Ps</span><span>Ai</span><span>ArtCam</span>
+            </div>
+            <div class="buttons">
+              <a href="#">Logo</a><a href="#">Consept</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="slide">
+          <img src="/storage/emulated/0/01.png">
+          <div class="project-info">
+            <h2>Design Web</h2>
+            <p>Personal journal website designed for desktop & mobile users.</p>
+            <div class="tags">
+              <span>Html</span><span>Css</span><span>Js</span>
+            </div>
+            <div class="buttons">
+              <a href="#">Store</a><a href="#">Portfolio</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  
+
+    <div class="controls">
+      <button onclick="prev()">‹</button>
+      <button onclick="next()">›</button>
+    </div>
+  </div>
+  <section class="portf-cards">
+
+  <!-- Card 1 -->
+  <div class="card2">
+    <div class="card2-content">
+      <video src="vid1.mp4" autoplay muted loop></video>
+      <!-- Or image: <img src="your-photo.jpg" alt="Project"> -->
+    </div>
+    
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card2">
+    <div class="card2-content">
+      <img src="33.jpg" alt="Project">
+    </div>
+   
+  </div>
+
+  <!-- Card 3 -->
+  
+
+</section>
+
+  
+  
+  <section class="cyber-contact">
+
+  <h2 class="cyber-title">Connect With Me</h2>
+  <p class="cyber-sub">Designer Web & Graphic <br> Let’s build something powerful </p>
+
+  <div class="social-neon">
+      <a href="lounicimohamedamine35@gmail.com@gmail.com" class="neon gmail"><i class="fas fa-envelope"></i></a>
+
+
+    <a href="https://www.linkedin.com/in/lounici-mohamed-amine-4422153a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="neon linkedin" data-name="LinkedIn">
+      <span></span><i class="fab fa-linkedin-in"></i>
+    </a>
+
+    <a href="https://github.com/Lounici991" class="neon github" data-name="GitHub">
+      <span></span><i class="fab fa-github"></i>
+    </a>
+
+    <a href="https://www.reddit.com/u/Lounici_amine99/s/JAvwVQYKqI" class="neon reddit" data-name="Reddit">
+      <span></span><i class="fab fa-reddit-alien"></i>
+    </a>
+
+    <a href="t.me/Lounici_amine99" class="neon telegram" data-name="Telegram">
+      <span></span><i class="fab fa-telegram-plane"></i>
+    </a>
+    
+
+  </div>
+</section>
+
+    
+    
+  
+
+
+
+<script>
+let index=0;
+const slides=document.getElementById("slides");
+
+function show(){
+  slides.style.transform=`translateX(${-index*100}%)`;
+}
+function next(){
+  index=(index+1)%2; show();
+}
+function prev(){
+  index=(index-1+2)%2; show();
+}
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
